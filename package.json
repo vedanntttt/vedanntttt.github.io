@@ -6,7 +6,8 @@
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start -p 3100",
-    "art": "node art/render.mjs"
+    "art": "node art/render.mjs",
+    "deploy": "next build && node scripts/publish.mjs"
   },
   "dependencies": {
     "next": "15.5.29",

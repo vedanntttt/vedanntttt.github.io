@@ -6,7 +6,8 @@ The hero is you cycling through your career, in order: Campus, First client (Med
 
 ## Commands
 - `npm run dev`: dev server on http://localhost:3100
-- `npm run build` then `npm run start`: production build
+- `npm run build`: static export into `out/`
+- `npm run deploy`: build, then publish `out/` to the `gh-pages` branch (live at https://vedanntttt.github.io within a minute or two)
 - `npm run art`: redraw every scenery image in `public/world/` (pass a prefix to redraw some, e.g. `npm run art -- blr`)
 
 ## How the motion works
@@ -20,3 +21,8 @@ The hero is you cycling through your career, in order: Campus, First client (Med
 
 ## Content rules
 Content is in `src/content.ts`, copied from the original site's `data.ts`. The same rules apply: only facts from the source, no Voco or MediTrack links, no phone number, and keep the "prototype", "paused" and "not published" labels.
+
+## Deploy
+Hosted on **GitHub Pages** from the `gh-pages` branch of `vedanntttt/vedanntttt.github.io` (public). `main` holds the source. The older site at vedant-portfolio-ai.vercel.app is a separate project and is not affected.
+To redeploy automatically on every push instead, add a Pages workflow. That needs the GitHub CLI's `workflow` scope (`gh auth refresh -s workflow`), then switch Pages to "GitHub Actions" in the repo settings.
+

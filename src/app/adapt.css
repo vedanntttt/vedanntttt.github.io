@@ -1,0 +1,74 @@
+/* Loaded by @import, so rules that must beat globals.css carry one extra selector level. */
+@media (max-width: 1099px) and (min-width: 960px) {
+  html:root { --col: 264px; --slot-h: 162px; }
+  body .layout { gap: 36px; }
+  body .rows li { grid-template-columns: 170px 1fr; }
+  body .rows .fine { grid-column: 2; }
+}
+
+/* ---------- phones and small tablets: the scene stays in the page, no morph ---------- */
+@media (max-width: 959px) {
+  html:root { --stage-h: clamp(280px, 46svh, 460px); }
+  html body { font-size: 16.5px; }
+  body .layout { display: block; padding: 0 20px; }
+  body .stage { position: absolute; left: 0; right: auto; width: 100vw; margin-left: calc(50% - 50vw); }
+  body .side { position: static; padding-top: calc(var(--stage-h) + 26px); }
+  body .slot { display: none; }
+  body .intro { margin: 0; transform: none; will-change: auto; }
+  body .hi { font-size: 16px; }
+  body h1 { font-size: clamp(25px, 7vw, 34px); max-width: 15em; }
+  body .extras { opacity: 1; visibility: visible; }
+  body .places { position: static; justify-items: start; margin: 30px 0 0; }
+  body .pl { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  body .route { display: none; }
+  body .cue { display: none; }
+  body main { padding-top: 72px; }
+  body .nav { height: 56px; padding: 0 20px; }
+  body .nav nav a { padding: 12px 9px; }
+  body .nav nav a:nth-child(n + 2):not(:last-child) { display: none; }
+  body .throttle { position: absolute; top: 62px; right: 14px; background: rgb(247 246 242 / 0.8); }
+  body .nav { padding: 0 20px; }
+  body main > section + section { margin-top: 84px; }
+  body footer { margin-top: 90px; }
+  body .work { gap: 52px 24px; }
+}
+@media (max-width: 679px) {
+  body :is(.work, .voco-in, .duo, .notes, .wins, .rows li, .facts, .skills > div) { grid-template-columns: minmax(0, 1fr); }
+  body .role { padding: 22px 20px; }
+  body .role-top { flex-wrap: wrap; }
+  body .voco-copy { padding: 26px 22px; }
+  body .flow { padding: 22px; }
+  body .voco-disc { padding: 18px 22px; }
+  body .voco-disc b { display: block; }
+  body .paper { padding: 22px 20px; }
+  body .paper dd { font-size: 29px; }
+  body .job-head .job-when { display: none; }
+  body .role-top .job-when { flex-basis: 100%; margin: 4px 0 0; }
+  body .job-head .chips { flex-basis: 100%; }
+  body .skills dd .chips { gap: 5px; }
+  body .paper dl { gap: 12px 28px; }
+  body .cover { border-radius: 14px; }
+  body .foot-ride { --u: 0.5px; }
+  body .foot-ride .cyclist { left: 56%; }
+  body .pl-base button, body .pl-on span { padding: 0 12px; font-size: 13.5px; }
+}
+
+/* ---------- reduced motion: the world stands still; places simply swap when you pick one ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html:root { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; }
+  .live, .fill, .sky b, .pl-on, .btn, .copy > span { transition: none !important; }
+  .live { opacity: 1 !important; transform: none !important; }
+  .turn em:first-child > span { opacity: 1 !important; }
+  .cover-pill { display: none; }
+  .cover-link { cursor: pointer; }
+  .sink { display: none; }
+  body .milestone { left: 64%; }
+  body .stage { position: absolute; left: 0; right: auto; width: 100vw; margin-left: calc(50% - 50vw); }
+  @media (min-width: 960px) {
+    body .side { margin-top: calc(var(--stage-h) + 30px); }
+    body .slot { display: none; }
+    body .intro { transform: none; margin: 0; }
+    body .extras { opacity: 1; visibility: visible; }
+  }
+}

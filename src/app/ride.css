@@ -1,0 +1,151 @@
+/* The moving world. Loops are named loop-* so Ride.tsx can ease them to a stop together. */
+.stage {
+  --u: calc(var(--stage-h) / 600); /* one drawing unit */
+  position: fixed; z-index: 1; inset: 0 0 auto; height: var(--stage-h);
+  overflow: hidden; transform-origin: 0 0; will-change: transform; background: var(--paper); contain: strict;
+}
+.stage i, .foot-ride i { display: block; }
+
+/* ---------- a sky for each chapter: pale and powdery, so the page stays light ---------- */
+.sky { position: absolute; inset: 0; opacity: 0; transition: opacity 2.2s ease; }
+.sky[data-on="true"] { opacity: 1; }
+.sky b { position: absolute; left: 72%; top: 24%; border-radius: 50%; width: calc(84 * var(--u)); aspect-ratio: 1; transform: translateY(40%); transition: transform 2.6s var(--out); box-shadow: 0 0 calc(60 * var(--u)) calc(14 * var(--u)) rgb(255 250 228 / 0.7); background: #fff6da; }
+.sky[data-on="true"] b { transform: none; }
+.sky-campus { background: linear-gradient(#d3e8f0, #e6efee 40%, #f7eedf 74%); }
+.sky-client { background: linear-gradient(#cde6f1, #e2f0f2 44%, #f8f3e2 78%); }
+.sky-client b { top: 14%; background: #fffcea; }
+.sky-databrix { background: linear-gradient(#ddd3ee, #eed6e2 44%, #f9e1d3 76%); }
+.sky-databrix b { top: 32%; width: calc(120 * var(--u)); background: #ffebcd; }
+.sky-hackathons { background: linear-gradient(#d8e6f3, #eaf0ee 44%, #fbf0dc 78%); }
+.sky-hackathons b { left: 22%; }
+.sky-monkstack { background: linear-gradient(#e1e5f2, #efe9ee 44%, #fae8dc 78%); }
+.sky-monkstack b { top: 30%; background: #ffefd6; }
+.sky-voco { background: linear-gradient(#e6ddf0, #f1e2ea 46%, #fbe6dc 80%); }
+.sky-voco b { top: 40%; width: calc(110 * var(--u)); background: #ffe2c4; }
+
+/* ---------- depth layers ---------- */
+.cloudband, .depth { position: absolute; left: 0; right: 0; }
+.cloudband { top: calc(52 * var(--u)); height: calc(260 * var(--u)); opacity: 0.95; }
+.depth-far { bottom: calc(108 * var(--u)); }
+.depth-mid { bottom: calc(84 * var(--u)); }
+.depth-near { bottom: calc(72 * var(--u)); }
+.depth-road { bottom: 0; }
+.pan { position: relative; width: calc(100% + 2400 * var(--u)); height: calc(var(--h) * var(--u)); animation: loop-pan var(--t) linear infinite; animation-delay: var(--from, 0s); will-change: transform; }
+/* Depth comes from speed alone: clouds 8, hills 13, town 36, roadside 85, road 175 units a second. */
+.pan-clouds { --h: 260; --t: 300s; --from: -20s; }
+.pan-far { --h: 280; --t: 185s; --from: -8s; }
+.pan-mid { --h: 330; --t: 66s; --from: -7s; }
+.pan-near { --h: 330; --t: 28s; --from: -2s; }
+.pan-road { --h: 96; --t: 13.7s; }
+@keyframes loop-pan { to { transform: translate3d(calc(-2400 * var(--u)), 0, 0); } }
+.pan > i { position: absolute; inset: 0; background-repeat: repeat-x; background-size: calc(2400 * var(--u)) 100%; }
+
+/* ---------- a paper kite, flown from somewhere in town ---------- */
+.depth-kite { bottom: calc(150 * var(--u)); height: calc(300 * var(--u)); }
+.kite-run { position: absolute; left: 80%; bottom: 0; width: calc(120 * var(--u)); height: 100%; animation: loop-kite 66s linear both; }
+@keyframes loop-kite { to { transform: translate3d(calc(-2400 * var(--u)), 0, 0); } }
+.kite { width: 100%; height: 100%; overflow: visible; }
+.kite-string { fill: none; stroke: #9b9a95; stroke-width: 1.2; opacity: 0.7; }
+.kite-sway { transform-box: view-box; transform-origin: 48% 30%; animation: loop-sway 3.6s var(--in-out) infinite alternate; }
+@keyframes loop-sway { from { transform: rotate(-7deg) translateY(2px); } to { transform: rotate(6deg) translateY(-4px); } }
+
+/* ---------- birds crossing the sky ---------- */
+.birds { position: absolute; left: 100%; top: calc(110 * var(--u)); width: calc(120 * var(--u)); height: calc(46 * var(--u)); animation: loop-birds 42s linear infinite; animation-delay: -6s; }
+@keyframes loop-birds { to { transform: translate3d(calc(-100vw - 260 * var(--u)), calc(-30 * var(--u)), 0); } }
+.flock { position: absolute; inset: 0; animation: loop-drift 5s var(--in-out) infinite alternate; }
+@keyframes loop-drift { to { transform: translate3d(0, calc(14 * var(--u)), 0); } }
+.flock i { position: absolute; width: calc(26 * var(--u)); animation: loop-flap 0.62s var(--in-out) infinite alternate; transform-origin: 50% 70%; }
+@keyframes loop-flap { to { transform: scaleY(0.35); } }
+.flock svg { display: block; width: 100%; fill: none; stroke: #8a8880; stroke-width: 2.6; stroke-linecap: round; }
+
+/* soft paper edges and grain, like a watercolour on paper; gone in the small docked card */
+.haze {
+  position: absolute; inset: 0; pointer-events: none; transition: opacity 600ms ease;
+  background:
+    url(/grain.png) 0 0 / 220px 220px,
+    linear-gradient(var(--paper), rgb(247 246 242 / 0) 15%),
+    linear-gradient(rgb(247 246 242 / 0.12), rgb(247 246 242 / 0.12)),
+    linear-gradient(to right, var(--paper), rgb(247 246 242 / 0) 6%, rgb(247 246 242 / 0) 94%, var(--paper)),
+    linear-gradient(to top, var(--paper), rgb(247 246 242 / 0.55) 7%, rgb(247 246 242 / 0) 22%);
+}
+.stage[data-docked="true"] .haze { opacity: 0; }
+
+/* ---------- chapters fold up from behind the road, like a pop-up book ---------- */
+.place .depth { will-change: transform; }
+.rise .depth { animation: rise 1.7s var(--out) both; }
+.rise .depth-far { animation-delay: 0.35s; }
+.rise .depth-kite { animation-delay: 0.9s; }
+.rise .depth-mid { animation-delay: 0.52s; }
+.rise .depth-near { animation-delay: 0.74s; }
+.sink .depth { animation: sink 1.15s var(--in-out) both; }
+.sink .depth-mid, .sink .depth-kite { animation-delay: 0.12s; }
+.sink .depth-far { animation-delay: 0.26s; }
+@keyframes rise { from { transform: translate3d(0, 130%, 0); } }
+@keyframes sink { to { transform: translate3d(0, 130%, 0); } }
+
+/* ---------- the rider ---------- */
+.cyclist { position: absolute; left: 50%; bottom: calc(30 * var(--u)); width: calc(230 * var(--u)); aspect-ratio: 200 / 150; margin-left: calc(-115 * var(--u)); animation: ride-in 2.6s var(--out) 0.2s both; }
+@keyframes ride-in { from { transform: translate3d(-65vw, 0, 0); } }
+.cy { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.cy * { transform-box: view-box; }
+.cy-shadow { position: absolute; left: 12%; right: 12%; bottom: 1%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(70 70 80 / 0.2), transparent); }
+.thigh, .shin { transform-origin: 0 0; animation: loop-thigh 1.15s linear infinite; }
+.shin { animation-name: loop-shin; }
+.far { animation-delay: -0.575s; }
+.cy-crank { transform-origin: 94px 112px; animation: loop-crank 1.15s linear infinite; }
+.cy-crank.far { animation-delay: -0.575s; }
+@keyframes loop-crank { to { transform: rotate(1turn); } }
+.cy-wheel { transform-box: fill-box; transform-origin: center; animation: loop-spin 0.82s linear infinite; }
+@keyframes loop-spin { to { transform: rotate(1turn); } }
+/* the body rises a little with each push on the pedals */
+.cy-body { animation: loop-bob 0.575s var(--in-out) infinite alternate; }
+@keyframes loop-bob { to { transform: translateY(1.2px); } }
+
+/* Planted on the verge, so it must move at exactly road speed. */
+.sign {
+  position: absolute; bottom: calc(82 * var(--u)); left: calc(100% + 380 * var(--u)); width: calc(176 * var(--u)); aspect-ratio: 170 / 160;
+  background: url(/world/sign.webp) center / 100% 100%;
+  display: flex; flex-direction: column; align-items: center; padding-top: calc(30 * var(--u)); gap: calc(2 * var(--u));
+  font-family: var(--font-ui), sans-serif; color: var(--ink); text-align: center; line-height: 1.15;
+  animation: loop-once 13.7s linear both;
+}
+.sign b { font-size: calc(21 * var(--u)); font-weight: 600; }
+.sign span { font-size: calc(15 * var(--u)); color: var(--soft); }
+@keyframes loop-once { to { transform: translate3d(calc(-2400 * var(--u)), 0, 0); } }
+
+/* ---------- chapter picker, bottom right of the hero ---------- */
+.places { position: absolute; z-index: 4; right: 24px; top: calc(var(--stage-h) + var(--hero-gap) + 4px); display: grid; justify-items: end; gap: 10px; animation: word-in 900ms var(--out) 1.4s both; }
+.places-label { font-size: 12.5px; color: var(--faint); letter-spacing: 0.02em; }
+.pl { position: relative; padding: 4px; border-radius: 999px; background: rgb(255 255 255 / 0.55); box-shadow: inset 0 0 0 1px var(--rule); }
+.pl-base, .pl-on { display: flex; }
+.pl-base button, .pl-on span { height: 34px; padding: 0 14px; border-radius: 999px; font-size: 14px; display: inline-flex; align-items: center; white-space: nowrap; }
+.pl-base button { color: var(--soft); transition: color 160ms ease, transform 160ms var(--out); }
+.pl-base button:active { transform: scale(0.97); }
+.pl-on { position: absolute; inset: 4px; pointer-events: none; background: var(--ink); border-radius: 999px; clip-path: inset(0 100% 0 0 round 999px); transition: clip-path 520ms var(--in-out); }
+.pl-on span { color: var(--paper); }
+.places-why { font-size: 13.5px; color: var(--soft); animation: why 600ms var(--out) both; }
+@keyframes why { from { opacity: 0; transform: translateY(5px); } }
+
+/* The pause control sits in the nav row as a quiet grey pill. */
+.throttle {
+  position: fixed; z-index: 21; top: 15px; right: max(20px, calc((100vw - 1180px) / 2));
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 11px; border-radius: 999px;
+  background: var(--pill); color: var(--soft); font-size: 14px;
+  transition: transform 160ms var(--out), background-color 160ms ease, color 160ms ease;
+}
+.throttle::before { content: ""; position: absolute; inset: -5px 0; } /* 44px tap target */
+.throttle svg { width: 13px; fill: currentColor; }
+.throttle[aria-pressed="true"] { color: var(--ink); }
+
+/* ---------- footer: the campus road in pencil, the rider still in colour ---------- */
+.foot-ride { --u: 0.62px; position: relative; height: calc(540 * var(--u)); margin-top: 10px; overflow: hidden; contain: strict; }
+.foot-ride .cloudband { top: calc(40 * var(--u)); }
+.foot-ride .cyclist { left: 62%; animation: none; }
+
+/* frame for the docked card; lives in the sticky sidebar so it never lags the scroll */
+.side, .slot { pointer-events: none; }
+.side > :not(.slot) { pointer-events: auto; }
+.slot { position: relative; }
+.slot::after { content: ""; position: absolute; inset: 0; border-radius: 18px; box-shadow: inset 0 0 0 1.5px var(--rule); opacity: 0; transition: opacity 300ms ease; }
+.docked .slot::after { opacity: 1; }
+.stage[data-docked="true"] { cursor: pointer; }

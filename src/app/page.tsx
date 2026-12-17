@@ -44,8 +44,13 @@ function Out({ href, children, label }: { href: string; children: React.ReactNod
   );
 }
 
+/* A small bicycle wheel, the same one that rolls down the route; it rolls as you scroll. */
 const Mark = () => (
-  <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#2b2a27" /><path d="M17 20l15 26 15-26" fill="none" stroke="#f6c64a" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  <svg viewBox="0 0 32 32" aria-hidden="true" className="mark">
+    <circle cx="16" cy="16" r="13" fill="#fbf6ea" stroke="#5b5f66" strokeWidth="2.6" />
+    <path d="M16 4.5v23M4.5 16h23M7.9 7.9l16.2 16.2M24.1 7.9L7.9 24.1" stroke="#c8ccd2" strokeWidth="1.2" />
+    <circle cx="16" cy="16" r="3.4" fill="#6fb8a3" />
+  </svg>
 );
 
 function Head({ n, title, note, id }: { n: string; title: string; note: string; id?: string }) {

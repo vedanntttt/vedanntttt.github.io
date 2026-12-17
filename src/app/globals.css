@@ -59,8 +59,14 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   height: 64px; padding: 0 calc(max(20px, (100vw - 1180px) / 2) + 96px) 0 max(20px, calc((100vw - 1180px) / 2));
   background: linear-gradient(var(--paper) 62%, rgb(247 246 242 / 0));
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 500; text-decoration: none; padding: 10px 0; white-space: nowrap; }
-.brand svg { width: 28px; height: 28px; border-radius: 8px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 500; color: #4a4843; letter-spacing: -0.005em; text-decoration: none; padding: 10px 0; white-space: nowrap; }
+.brand .mark { width: 26px; height: 26px; flex: none; }
+/* the wheel rolls with the page; browsers without scroll timelines just show it still */
+@supports (animation-timeline: scroll()) {
+  .brand .mark { animation: roll linear both; animation-timeline: scroll(root); }
+  @keyframes roll { to { transform: rotate(6turn); } }
+}
+@media (prefers-reduced-motion: reduce) { .brand .mark { animation: none; } }
 .nav nav { display: flex; gap: 2px; }
 .nav nav a { padding: 10px 12px; font-size: 15.5px; color: var(--soft); text-decoration: none; border-radius: 8px; transition: color 200ms ease; }
 .nav nav a[aria-current] { color: var(--ink); }
